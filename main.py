@@ -1,0 +1,24 @@
+import os
+
+ENTRY = "seen ✓✓ he's judging this too"
+
+
+def main() -> None:
+    text = ENTRY.strip()
+    assert 1 <= len(text) <= 140, len(text)
+    try:
+        os.makedirs("/output", exist_ok=True)
+        out = "/output/entry.txt"
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(text)
+    except OSError:
+        out = os.path.join(os.getcwd(), "entry.txt")
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(text)
+    print(out)
+    print(text)
+    print(len(text))
+
+
+if __name__ == "__main__":
+    main()
